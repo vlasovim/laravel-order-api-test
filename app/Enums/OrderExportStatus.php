@@ -6,5 +6,5 @@ enum OrderExportStatus: int
 {
     case Pending = 1;
     case Success = 2;
-    case Failed = 3;
+    case Failed  = 3;
 }

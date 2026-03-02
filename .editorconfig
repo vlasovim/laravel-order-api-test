@@ -16,3 +16,10 @@ indent_size = 2
 
 [compose.yaml]
 indent_size = 4
+
+[*.php]
+ij_php_align_key_value_pairs = true
+ij_php_align_enum_cases = true
+ij_php_align_class_constants = true
+ij_php_align_assignments = true
+ij_php_align_match_arm_bodies = true

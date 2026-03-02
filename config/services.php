@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'export' => [
+        'url' => env('EXPORT_URL'),
+    ]
 ];
