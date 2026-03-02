@@ -22,5 +22,6 @@ RUN composer install --no-interaction
 
 CMD php artisan key:generate \
  && php artisan migrate:fresh --seed --force \
+ && php artisan test --stop-on-failure \
  && (while true; do php artisan queue:work --tries=3 --timeout=90; sleep 1; done &) \
  && php artisan serve --host=0.0.0.0 --port=8000
