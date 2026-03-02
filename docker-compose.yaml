@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8085:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - laravel-order-api-test
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-laravel-order-api-test}
+      POSTGRES_USER: ${DB_USERNAME:-root}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-d", "${DB_DATABASE:-laravel-order-api-test}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - laravel-order-api-test
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: redis-server --appendonly yes
+    networks:
+      - laravel-order-api-test
+
+networks:
+  laravel-order-api-test:
+
