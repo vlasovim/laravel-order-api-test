@@ -21,6 +21,7 @@ class OrderIndexRequest extends FormRequest
             'date_from'   => ['sometimes', 'nullable', 'date_format:Y-m-d'],
             'date_to'     => ['sometimes', 'nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
             'per_page'    => ['sometimes', 'nullable', 'integer', 'min:1', 'max:100'],
+            'page'        => ['sometimes', 'nullable', 'integer', 'min:1'],
         ];
     }
 }
